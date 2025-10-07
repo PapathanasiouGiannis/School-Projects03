@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Κατηγορίες & Μενού</title>
+
+<style>
+/* ======= GLOBAL DESIGN ======= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at top, #111 0%, #000 100%);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ======= ΚΙΝΟΥΜΕΝΟ BACKGROUND ======= */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #00eaff33, #7000ff33);
+  background-size: 300% 300%;
+  animation: bgMove 10s infinite alternate ease-in-out;
+  z-index: -2;
+}
+
+@keyframes bgMove {
+  0% {background-position: 0% 50%;}
+  100% {background-position: 100% 50%;}
+}
+
+/* ======= NEON GLOW EFFECTS ======= */
+.glow {
+  color: rgb(255, 255, 255);
+  text-shadow: 0 0 10px rgb(255, 255, 255), 0 0 25px rgb(255, 255, 255);
+}
+
+/* ======= NAVBAR ======= */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10,10,20,0.7);
+  padding: 15px 40px;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+nav h1 {
+  font-size: 22px;
+  color: rgb(255, 255, 255);
+  text-shadow: 0 0 5px rgb(255, 255, 255);
+}
+
+nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: rgb(255, 255, 255);
+  text-shadow: 0 0 10px rgb(255, 255, 255);
+}
+
+/* ======= HERO SECTION ======= */
+#home {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fadeIn 2s ease-in-out;
+}
+
+#home h2 {
+  font-size: 48px;
+  color: rgb(255, 255, 255);
+  text-shadow: 0 0 15px rgb(255, 255, 255);
+}
+
+#home p {
+  font-size: 18px;
+  max-width: 600px;
+  color: #aaa;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+/* ======= SECTIONS ======= */
+section {
+  padding: 100px 10%;
+  background: rgba(0,0,0,0.7);
+  margin: 60px auto;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  transition: transform 0.4s;
+}
+
+section:hover {
+  transform: scale(1.02);
+}
+
+section h2 {
+  text-align: center;
+  font-size: 32px;
+  color: rgb(255, 255, 255);
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgb(255, 255, 255);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 12px 0;
+  background: rgba(255,255,255,0.05);
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+li:hover {
+  background: rgba(0,255,255,0.2);
+  transform: translateX(8px);
+}
+
+/* ======= ICONS ======= */
+.software li::before { content: "💻 "; }
+.peripherals li::before { content: "🖱️ "; }
+.hardware li::before { content: "🖥️ "; }
+.salates li::before { content: "🥗 "; }
+.kirios li::before { content: "🍽️ "; }
+.epidorpio li::before { content: "🍨 "; }
+
+/* ======= FOOTER ======= */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: rgb(255, 255, 255);
+  background: rgba(0,0,0,0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+  }
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ======= ANIMATIONS ======= */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ======= NAVBAR ======= -->
+<nav>
+  <h1>Β'Λυκείου</h1>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#companies">Εταιρείες</a></li>
+    <li><a href="#menu">Μενού</a></li>
+  </ul>
+</nav>
+
+<!-- ======= HERO SECTION ======= -->
+<section id="home">
+  <h2 class="glow">Καλωσήρθατε στην Ασκησή</h2>
+</section>
+
+<!-- ======= ΕΤΑΙΡΕΙΕΣ ======= -->
+<section id="companies">
+  <h2>Εταιρείες Τεχνολογίας</h2>
+  
+  <h3 style="color:#0ff; text-align:center;">💻 Λογισμικό</h3>
+  <ul class="software">
+    <li>Microsoft</li>
+    <li>Adobe</li>
+    <li>Norton</li>
+  </ul>
+
+  <h3 style="color:#0ff; text-align:center;">🖱️ Περιφερειακά</h3>
+  <ul class="peripherals">
+    <li>Crypto</li>
+    <li>Turbo-X</li>
+    <li>Logitech</li>
+  </ul>
+
+  <h3 style="color:#0ff; text-align:center;">🖥️ Υλικό Υπολογιστών</h3>
+  <ul class="hardware">
+    <li>HP</li>
+    <li>LG</li>
+    <li>Seagate</li>
+    <li>Epson</li>
+  </ul>
+</section>
+
+<!-- ======= ΜΕΝΟΥ ======= -->
+<section id="menu">
+  <h2>Μενού Εστιατορίου</h2>
+
+  <h3 style="color:rgb(255, 255, 255); text-align:center;">Σαλάτες</h3>
+  <ul class="salates">
+    <li>Χωριάτικη</li>
+    <li>Λάχανο-Μαρούλι-Καρότο</li>
+    <li>Σαλάτα Έκπληξη</li>
+  </ul>
+
+  <h3 style="color:rgb(255, 255, 255); text-align:center;">Κυρίως Πιάτο</h3>
+  <ul class="kirios">
+    <li>Παστίτσιο</li>
+    <li>Γεμιστά</li>
+    <li>Κοτόπουλο Μεθυσμένο</li>
+    <li>Φιλέτο Ψαριού στο Φούρνο</li>
+  </ul>
+
+  <h3 style="color:rgb(255, 255, 255); text-align:center;">Επιδόρπιο</h3>
+  <ul class="epidorpio">
+    <li>Παγωτό Βανίλια-Σοκολάτα</li>
+    <li>Γιαούρτι με Γλυκά του Κουταλιού</li>
+    <li>Ζελέ με Φρούτα</li>
+    <li>Βάφλα με Σιρόπι της Επιλογής σας</li>
+  </ul>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  © 2025 | Γιάννης Παπαθανασίου | Β'Λυκείου
+</footer>
+
+</body>
+</html>
